@@ -212,3 +212,17 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+.pub-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.pub-list li {
+  margin-bottom: 14px;
+  color: var(--color-text);
+}
+
+.pub-list li:last-child {
+  margin-bottom: 0;
+}
