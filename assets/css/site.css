@@ -185,3 +185,30 @@ body {
   font-size: 0.9rem;
   font-weight: 600;
 }
+
+.research-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.research-item h3 {
+  color: var(--color-primary);
+  font-size: 1.05rem;
+  margin: 0 0 6px;
+}
+
+.research-item p {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.research-item a {
+  color: var(--color-accent);
+}
+
+@media (max-width: 640px) {
+  .research-grid {
+    grid-template-columns: 1fr;
+  }
+}
