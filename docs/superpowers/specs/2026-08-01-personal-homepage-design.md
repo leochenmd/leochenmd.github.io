@@ -40,19 +40,19 @@ link anywhere on the page.
    icon links opening in a new tab. No Google Scholar link, no email link.
 2. **About** — 3-4 sentence bio: surgeon-scientist identity, training arc,
    what motivates the AI/precision-medicine focus.
-3. **Journey** — vertical flow diagram, one node per stage connected by
-   downward arrows: Georgia Tech → University of Pittsburgh → Stanford →
-   Kaiser Permanente → University of Toronto → Cleveland Clinic. Each node
-   is the institution name; a short subtitle (degree/role, e.g. "B.S.
-   Applied Math & Biomedical Engineering" / "MD, Physician Scientist
-   Training Program" / "Urology Residency & Chief Residency" / "Clinical
-   Assistant Professor, Attending Urologist" / "Endourology Fellow" /
-   "Society of Urologic Oncology Fellow") may be added in small type
-   underneath if it doesn't clutter the visual flow — finalized during
-   implementation.
+3. **Journey** — vertical flow, one node per stage, rendered using each
+   institution's official logo (not text arrows): Georgia Tech →
+   University of Pittsburgh → Stanford → Kaiser Permanente → University of
+   Toronto → Cleveland Clinic. Each node pairs the logo with a short
+   subtitle (degree/role) underneath: "B.S. Applied Math & Biomedical
+   Engineering" / "MD, Physician Scientist Training Program" / "Urology
+   Residency & Chief Residency" / "Clinical Assistant Professor, Attending
+   Urologist" / "Endourology and Minimally Invasive Surgery Fellow" /
+   "Society of Urologic Oncology Fellow". See "Institution logos" under
+   Technical approach for sourcing/usage details.
 4. **Clinical Focus** — a short tag/pill list, not prose: Urologic
    Oncology, Robotic Surgery, Kidney Cancer, Bladder Cancer, Prostate
-   Cancer.
+   Cancer, Testicular Cancer.
 5. **Research** — four one-sentence blurbs, each its own short block:
    - **Multimodal AI** — one sentence.
    - **Medical Imaging AI** — one sentence.
@@ -95,11 +95,15 @@ and dark-mode tech:
 - Generous whitespace, circular cropped headshot, full-width horizontal
   divider rules between sections (matching the user's own mockup) instead
   of a nav bar — the page reads as one continuous top-to-bottom narrative.
-- Journey section rendered as a simple vertical flow (stacked nodes with
-  connecting arrows/lines), Clinical Focus rendered as small pill/tag
-  elements, Research rendered as four short stacked blocks.
+- Journey section rendered as a vertical flow of institution logos (each
+  logo sized/boxed consistently regardless of the source logo's native
+  aspect ratio, e.g. a fixed-height container with the logo centered) with
+  a subtitle underneath each, connected by a simple line/arrow between
+  nodes; Clinical Focus rendered as small pill/tag elements; Research
+  rendered as four short stacked blocks.
 - Fully responsive: hero stacks (photo above text/links), Journey nodes
-  and Clinical Focus tags reflow sensibly at mobile widths.
+  and Clinical Focus tags reflow sensibly at mobile widths (logos likely
+  shrink and the flow may go single-column on narrow screens).
 
 ## Technical approach
 
@@ -112,6 +116,7 @@ and dark-mode tech:
     assets/
       css/site.css
       img/headshot.jpg       # processed/cropped from KaiserHeadshot.jpeg
+      img/logos/              # institution logos for the Journey section
     README.md
     docs/superpowers/specs/  # this spec
   ```
@@ -125,6 +130,32 @@ and dark-mode tech:
   (inline SVG for the LinkedIn/GitHub icons instead, to keep the page
   fully self-contained and match `anatomy_guide`'s dependency-free
   approach).
+
+### Institution logos
+
+Six logos needed: Georgia Tech, University of Pittsburgh, Stanford,
+Kaiser Permanente, University of Toronto, Cleveland Clinic. These are
+each institution's registered trademark — using them here to factually
+identify "where I trained/worked" on a personal, non-commercial page is
+standard practice (the same way a CV or LinkedIn profile shows employer
+logos) and doesn't imply endorsement by the institution, but sourcing
+still matters:
+
+- Pull each logo from the institution's own official brand/press-kit
+  page where one is published, or a clean vector copy from Wikimedia
+  Commons (most major universities/hospital systems have one) — not an
+  arbitrary image-search result, to keep quality and provenance clean.
+- Store as `assets/img/logos/<institution-slug>.svg` (or `.png` if no
+  clean SVG is available), sized/boxed consistently in CSS so differing
+  native logo proportions don't break the row/column alignment.
+- Each gets descriptive `alt` text (institution name) for accessibility;
+  this is also what a screen reader announces in place of the logo image,
+  so the subtitle text doesn't need to repeat the institution name if the
+  alt text already carries it.
+- If a clean official/Commons asset can't be found for a given
+  institution at implementation time, fall back to that node's plain
+  institution-name text rather than a low-quality or unofficial logo —
+  flagged to the user rather than silently shipping a mediocre image.
 
 ## Data flow
 
@@ -172,5 +203,7 @@ implementation time (it is currently private).
 - Final selection of which 4-6 publications to feature.
 - Whether the skalpel-viewer link (inside the Clinical AI blurb) is
   included (depends on that repo's visibility at the time).
-- Whether Journey nodes get a small subtitle line (degree/role) or stay as
-  bare institution names connected by arrows.
+- Which specific official/Commons logo asset is used per institution
+  (resolved per-institution during implementation; any institution
+  without a clean available logo falls back to plain text per the
+  "Institution logos" note above).
