@@ -114,3 +114,8 @@ body {
     justify-content: center;
   }
 }
+
+.about-bio {
+  max-width: 68ch;
+  margin: 0;
+}
