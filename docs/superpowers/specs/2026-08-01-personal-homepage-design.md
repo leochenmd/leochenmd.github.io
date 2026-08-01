@@ -27,47 +27,57 @@ awards; this page picks out the highlights and skips the rest.
 
 ## Content sections (single scrolling page)
 
-1. **Sticky nav** — name/wordmark on the left; anchor links on the right
-   (About, Research, Projects, Publications); small LinkedIn
-   (`linkedin.com/in/leochenmd`) and GitHub (`github.com/leochenmd`) icon
-   links, opening in a new tab. No other contact info anywhere in the nav
-   or footer.
-2. **Hero** — circular headshot (`KaiserHeadshot.jpeg`, cropped/resized),
-   name "Leo Chen, MD," a one-line tagline ("Urologic Oncologist-Scientist
-   · AI & Precision Medicine"), and current role ("Society of Urologic
-   Oncology Fellow, Cleveland Clinic").
-3. **About** — 3-4 sentence bio: surgeon-scientist identity, training arc
-   (Pittsburgh MD/PSTP → Stanford residency/chief resident → Stanford
-   Clinical Assistant Professor & Kaiser Permanente attending → University
-   of Toronto endourology fellowship → Cleveland Clinic SUO fellowship),
+Revised per the user's own outline pass (2026-08-01), replacing the earlier
+nav-driven structure with a continuous top-to-bottom narrative separated by
+full-width divider rules — no sticky nav, no Contact section, no email
+link anywhere on the page.
+
+1. **Hero** — circular headshot (`KaiserHeadshot.jpeg`, cropped/resized),
+   name "Leo Chen, MD," a stacked role line ("Urologic Oncologist / Robotic
+   Surgeon / AI Researcher"), tagline ("Building AI that advances precision
+   oncology, surgical decision-making, and medical education."), and
+   GitHub (`github.com/leochenmd`) + LinkedIn (`linkedin.com/in/leochenmd`)
+   icon links opening in a new tab. No Google Scholar link, no email link.
+2. **About** — 3-4 sentence bio: surgeon-scientist identity, training arc,
    what motivates the AI/precision-medicine focus.
-4. **Research & Focus** — short blurb plus 3-4 highlight areas (e.g.
-   AI-assisted surgical planning, deep learning for prostate/kidney
-   imaging, precision oncology in uro-oncology). Not exhaustive, not a
-   section-per-topic breakdown.
-5. **Featured Projects** — two cards:
-   - **AI-SKALPEL / skalpel-viewer** — kidney stone 3D surgical-planning
-     visualizer; one-line description; link to GitHub
-     (`github.com/leochenmd/skalpel-viewer`) if/when that repo is public
-     (it is currently private — link omitted or marked private until it
-     is, decided at implementation time based on current repo visibility).
-   - **CT Anatomy Tutorial** — one-line description; link to the live site
-     (`leochenmd.github.io/ct-anatomy-tutorial/`) and its GitHub repo
-     (`github.com/leochenmd/ct-anatomy-tutorial`).
+3. **Journey** — vertical flow diagram, one node per stage connected by
+   downward arrows: Georgia Tech → University of Pittsburgh → Stanford →
+   Kaiser Permanente → University of Toronto → Cleveland Clinic. Each node
+   is the institution name; a short subtitle (degree/role, e.g. "B.S.
+   Applied Math & Biomedical Engineering" / "MD, Physician Scientist
+   Training Program" / "Urology Residency & Chief Residency" / "Clinical
+   Assistant Professor, Attending Urologist" / "Endourology Fellow" /
+   "Society of Urologic Oncology Fellow") may be added in small type
+   underneath if it doesn't clutter the visual flow — finalized during
+   implementation.
+4. **Clinical Focus** — a short tag/pill list, not prose: Urologic
+   Oncology, Robotic Surgery, Kidney Cancer, Bladder Cancer, Prostate
+   Cancer.
+5. **Research** — four one-sentence blurbs, each its own short block:
+   - **Multimodal AI** — one sentence.
+   - **Medical Imaging AI** — one sentence.
+   - **Clinical AI** — one sentence; includes an inline link to
+     AI-SKALPEL/skalpel-viewer (kidney stone 3D surgical-planning
+     visualizer), matching the tagline's "surgical decision-making." Link
+     to GitHub (`github.com/leochenmd/skalpel-viewer`) only if/when that
+     repo is public (currently private — omit the link until it is,
+     decided at implementation time based on current repo visibility).
+   - **Medical Education** — one sentence; includes an inline link to the
+     CT Anatomy Tutorial (live site `leochenmd.github.io/ct-anatomy-
+     tutorial/` and its GitHub repo `github.com/leochenmd/ct-anatomy-
+     tutorial`), matching the tagline's "medical education."
+   No separate "Featured Projects" section — project links live inline
+   inside these Research blurbs instead, per the user's explicit choice.
 6. **Selected Publications** — 4-6 hand-picked first-author papers (not
    all 17), simply formatted (citation text, no abstracts), e.g.
    CorrSigNIA (Medical Image Analysis), the Stanford prostate MRI JU deep
    learning paper, the pediatric posterior fossa tumor AJNR paper, and the
-   AI-SKALPEL AUA poster tying directly to the Featured Projects section.
+   AI-SKALPEL AUA poster (which also ties to the Clinical AI blurb above).
    Exact picks finalized during implementation, prioritizing first-author
    + highest-relevance-to-AI/precision-medicine papers.
-7. **Training highlights** — condensed one-line-per-stage timeline (not
-   the CV's granular multi-line entries): Cleveland Clinic SUO Fellow →
-   UofT Endourology Fellow → Stanford Clinical Asst. Professor / Kaiser
-   Permanente Attending → Stanford Urology Residency (Chief Resident) →
-   MD, University of Pittsburgh (Physician Scientist Training Program).
-8. **Footer** — LinkedIn + GitHub links only (same as nav), no other
-   contact info, small copyright line.
+7. **Footer** — GitHub + LinkedIn links only (mirrors the hero), small
+   copyright line. No Contact section, no email link, no other contact
+   info anywhere on the page.
 
 ## Visual style
 
@@ -82,11 +92,14 @@ and dark-mode tech:
   system, "Segoe UI", Inter, sans-serif` — no external font loading, to
   keep the page dependency-free) with a heavier weight for headings to
   read as "modern" without needing a second typeface.
-- Generous whitespace, subtle card shadows for the project section,
-  circular cropped headshot, sticky nav with a subtle background/blur on
-  scroll.
-- Fully responsive: nav collapses sensibly on mobile widths, hero
-  stacks (photo above text), project cards go single-column.
+- Generous whitespace, circular cropped headshot, full-width horizontal
+  divider rules between sections (matching the user's own mockup) instead
+  of a nav bar — the page reads as one continuous top-to-bottom narrative.
+- Journey section rendered as a simple vertical flow (stacked nodes with
+  connecting arrows/lines), Clinical Focus rendered as small pill/tag
+  elements, Research rendered as four short stacked blocks.
+- Fully responsive: hero stacks (photo above text/links), Journey nodes
+  and Clinical Focus tags reflow sensibly at mobile widths.
 
 ## Technical approach
 
@@ -102,10 +115,9 @@ and dark-mode tech:
     README.md
     docs/superpowers/specs/  # this spec
   ```
-- Small vanilla JS only for a nice-to-have scrollspy (highlighting the
-  active nav link as the user scrolls past each section) — optional
-  polish, not required for the page to function; plain anchor scrolling
-  works without it.
+- No nav bar and thus no scrollspy JS needed — the page has no JS
+  dependency beyond, optionally, a trivial fade/reveal-on-scroll touch if
+  it's cheap to add cleanly; not required for the page to function.
 - Headshot: crop/resize `KaiserHeadshot.jpeg` to a reasonable web size
   (e.g. ~400x400) and convert/compress for web delivery; original stays
   only in Dropbox, not committed at full resolution.
@@ -122,23 +134,25 @@ condensed from the CV rather than templated/generated from it.
 
 ## Error handling
 
-Not applicable in the traditional sense (no runtime logic beyond nav
-scrollspy). The one thing to verify carefully: every external link
-(LinkedIn, GitHub, CT Anatomy Tutorial live site/repo) resolves and opens
-correctly, and the skalpel-viewer link is only included if that repo is
-actually public at implementation time (it is currently private).
+Not applicable in the traditional sense (no nav/scrollspy logic anymore).
+The one thing to verify carefully: every external link (GitHub, LinkedIn,
+CT Anatomy Tutorial live site/repo) resolves and opens correctly, and the
+skalpel-viewer link is only included if that repo is actually public at
+implementation time (it is currently private).
 
 ## Testing / verification
 
-- Local preview via `python3 -m http.server`, manual click-through of nav
-  anchors and external links.
+- Local preview via `python3 -m http.server`, manual click-through of all
+  external links.
 - Playwright pass (same pattern used for `anatomy_guide`): page loads with
-  no console errors, all anchor links scroll to the correct section, all
-  external links have correct `href`s and `target="_blank"`, responsive
-  layout checked at a mobile viewport width, headshot image loads.
+  no console errors, all external links have correct `href`s and
+  `target="_blank"`, responsive layout checked at a mobile viewport width,
+  headshot image loads, Journey/Clinical Focus/Research sections render
+  correctly at both desktop and mobile widths.
 - No contact info (email/phone/address) present anywhere in the rendered
   HTML — explicit grep check as part of verification, not just a visual
-  read-through.
+  read-through. No Google Scholar link present either, per the final
+  answer (GitHub + LinkedIn only).
 
 ## Deployment / publishing (explicitly gated)
 
@@ -153,8 +167,10 @@ actually public at implementation time (it is currently private).
 
 ## Open items deferred to implementation
 
-- Exact final wording of the bio, tagline, and research-focus blurb
-  (drafted during implementation for the user's review, not fixed here).
+- Exact final wording of the bio and the four Research blurbs (drafted
+  during implementation for the user's review, not fixed here).
 - Final selection of which 4-6 publications to feature.
-- Whether the skalpel-viewer project card includes a GitHub link
-  (depends on that repo's visibility at the time).
+- Whether the skalpel-viewer link (inside the Clinical AI blurb) is
+  included (depends on that repo's visibility at the time).
+- Whether Journey nodes get a small subtitle line (degree/role) or stay as
+  bare institution names connected by arrows.
