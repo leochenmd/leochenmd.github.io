@@ -237,3 +237,15 @@ body {
 .footer-copyright {
   margin: 0;
 }
+
+.research-item a:hover {
+  text-decoration: none;
+}
+
+.hero-photo {
+  box-shadow: 0 2px 12px rgba(20, 48, 77, 0.15);
+}
+
+a {
+  color: var(--color-accent);
+}
