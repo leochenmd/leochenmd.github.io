@@ -57,3 +57,60 @@ body {
     padding: 40px 0;
   }
 }
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.hero-photo {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.hero-name {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0 0 4px;
+}
+
+.hero-roles {
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin: 0 0 12px;
+}
+
+.hero-tagline {
+  max-width: 46ch;
+  margin: 0 0 16px;
+}
+
+.hero-links {
+  display: flex;
+  gap: 16px;
+}
+
+.icon-link {
+  color: var(--color-text-muted);
+  display: inline-flex;
+}
+
+.icon-link:hover {
+  color: var(--color-accent);
+}
+
+@media (max-width: 640px) {
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-links {
+    justify-content: center;
+  }
+}
