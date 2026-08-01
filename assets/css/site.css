@@ -226,3 +226,14 @@ body {
 .pub-list li:last-child {
   margin-bottom: 0;
 }
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.footer-copyright {
+  margin: 0;
+}
