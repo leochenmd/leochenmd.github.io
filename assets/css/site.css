@@ -96,12 +96,20 @@ body {
 }
 
 .icon-link {
-  color: var(--color-text-muted);
   display: inline-flex;
+  transition: opacity 0.2s;
+}
+
+.icon-link[aria-label="GitHub"] {
+  color: #6e5494;
+}
+
+.icon-link[aria-label="LinkedIn"] {
+  color: #0a66c2;
 }
 
 .icon-link:hover {
-  color: var(--color-accent);
+  opacity: 0.8;
 }
 
 @media (max-width: 640px) {
