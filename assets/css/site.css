@@ -124,9 +124,10 @@ body {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 48px;
+  align-items: start;
 }
 
 .journey-node {
@@ -134,24 +135,17 @@ body {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 16px 0;
+  min-width: 0;
+  padding: 8px 0;
 }
 
-.journey-node:not(:last-child) {
-  position: relative;
-}
-
-.journey-node:not(:last-child)::after {
-  content: "";
-  display: block;
-  width: 2px;
-  height: 24px;
-  background: var(--color-border);
-  margin-top: 16px;
+.journey-node:nth-child(even) {
+  margin-top: 64px;
 }
 
 .journey-logo {
   width: 200px;
+  max-width: 100%;
   height: 56px;
   object-fit: contain;
 }
@@ -166,6 +160,19 @@ body {
   color: var(--color-text-muted);
   font-size: 0.9rem;
   margin: 8px 0 0;
+  max-width: 29ch;
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .journey-flow {
+    column-gap: 24px;
+  }
+
+  .journey-logo {
+    width: 160px;
+    height: 48px;
+  }
 }
 
 .tag-list {
@@ -188,7 +195,7 @@ body {
 
 .research-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 24px;
 }
 
